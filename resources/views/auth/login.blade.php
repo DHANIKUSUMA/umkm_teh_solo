@@ -51,6 +51,41 @@
             </x-primary-button>
         </div>
 
+        <section class="mt-6 rounded-xl border border-emerald-100 bg-emerald-50/70 p-4" aria-labelledby="demo-account-title">
+            <h3 id="demo-account-title" class="text-sm font-semibold text-emerald-900">Informasi Akun Demo</h3>
+            <p class="mt-1 text-xs text-stone-600">Gunakan akun berikut untuk mencoba aplikasi.</p>
+
+            <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div class="rounded-lg border border-emerald-100 bg-white/80 p-3">
+                    <p class="text-xs font-semibold text-emerald-800">Owner</p>
+                    <dl class="mt-2 space-y-2 text-xs">
+                        <div>
+                            <dt class="text-stone-500">Email</dt>
+                            <dd class="break-all font-medium text-stone-800">owner@tehsolo.test</dd>
+                        </div>
+                        <div>
+                            <dt class="text-stone-500">Kata sandi</dt>
+                            <dd class="font-mono font-medium text-stone-800">password123</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <div class="rounded-lg border border-emerald-100 bg-white/80 p-3">
+                    <p class="text-xs font-semibold text-emerald-800">Kasir</p>
+                    <dl class="mt-2 space-y-2 text-xs">
+                        <div>
+                            <dt class="text-stone-500">Email</dt>
+                            <dd class="break-all font-medium text-stone-800">kasir1@tehsolo.test</dd>
+                        </div>
+                        <div>
+                            <dt class="text-stone-500">Kata sandi</dt>
+                            <dd class="font-mono font-medium text-stone-800">password123</dd>
+                        </div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
         <!-- Register Link -->
         <div class="mt-6 pt-5 border-t border-stone-200 text-center">
             <p class="text-sm text-stone-500">
