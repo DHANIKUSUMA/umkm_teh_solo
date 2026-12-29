@@ -24,11 +24,18 @@
 
             {{-- Flash Messages --}}
             @if (session('success'))
-                <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm flex items-center justify-between shadow-xs">
+                <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
                     <div class="flex items-center gap-2">
                         <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
                         <span class="font-medium">{{ session('success') }}</span>
                     </div>
+                    @if (session('last_penjualan_id'))
+                        <a href="{{ route('karyawan.kasir.struk', session('last_penjualan_id')) }}" target="_blank"
+                            class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold transition shadow-xs shrink-0">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                            <span>Cetak Struk</span>
+                        </a>
+                    @endif
                 </div>
             @endif
 
@@ -371,6 +378,7 @@
                                 <th class="text-center px-6 py-3.5">Bukti Bayar</th>
                                 <th class="text-right px-6 py-3.5">Total Tagihan</th>
                                 <th class="text-center px-6 py-3.5">Status</th>
+                                <th class="text-right px-6 py-3.5">Aksi</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-stone-100 text-xs">
@@ -411,10 +419,17 @@
                                             {{ ucfirst($penjualan->status) }}
                                         </span>
                                     </td>
+                                    <td class="px-6 py-4 text-right">
+                                        <a href="{{ route('karyawan.kasir.struk', $penjualan) }}" target="_blank"
+                                            class="inline-flex items-center gap-1 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 rounded-lg text-[11px] font-bold border border-emerald-200 transition">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                                            <span>Cetak Struk</span>
+                                        </a>
+                                    </td>
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="7" class="px-6 py-8 text-center text-stone-400">Belum ada transaksi yang dicatat hari ini.</td>
+                                    <td colspan="8" class="px-6 py-8 text-center text-stone-400">Belum ada transaksi yang dicatat hari ini.</td>
                                 </tr>
                             @endforelse
                         </tbody>
@@ -454,7 +469,14 @@
                                         </a>
                                     @endif
                                 </div>
-                                <span class="font-extrabold text-sm text-stone-900">Rp {{ number_format($penjualan->total, 0, ',', '.') }}</span>
+                                <div class="flex items-center gap-2">
+                                    <span class="font-extrabold text-sm text-stone-900">Rp {{ number_format($penjualan->total, 0, ',', '.') }}</span>
+                                    <a href="{{ route('karyawan.kasir.struk', $penjualan) }}" target="_blank"
+                                        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-[11px] transition">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                                        <span>Struk</span>
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     @empty

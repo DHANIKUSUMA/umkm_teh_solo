@@ -134,10 +134,23 @@ class KasirController extends Controller
             });
 
             return redirect()->route('karyawan.kasir.index')
-                ->with('success', "Pesanan baru berhasil dicatat! No. Nota: {$penjualan->no_nota} (Total: Rp ".number_format($penjualan->total, 0, ',', '.').')');
+                ->with('success', "Pesanan baru berhasil dicatat! No. Nota: {$penjualan->no_nota} (Total: Rp ".number_format($penjualan->total, 0, ',', '.').')')
+                ->with('last_penjualan_id', $penjualan->id);
         } catch (\Throwable $e) {
             return back()->withInput()->with('error', 'Gagal menyimpan pesanan: '.$e->getMessage());
         }
+    }
+
+    /**
+     * Tampilkan halaman cetak struk thermal untuk pesanan kasir.
+     */
+    public function struk(Penjualan $penjualan): View
+    {
+        abort_unless($penjualan->user_id === Auth::id(), 404);
+
+        $penjualan->load(['user', 'detailPenjualans.varianProduk.produk']);
+
+        return view('karyawan.kasir.struk', compact('penjualan'));
     }
 
     public function paymentProof(Penjualan $penjualan, SupabaseStorage $supabaseStorage): RedirectResponse

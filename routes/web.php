@@ -77,6 +77,7 @@ Route::middleware(['auth', 'role:karyawan'])->prefix('karyawan')->name('karyawan
     Route::get('/dashboard', [KasirController::class, 'index'])->name('dashboard');
     Route::get('/kasir', [KasirController::class, 'index'])->name('kasir.index');
     Route::post('/kasir/pesanan', [KasirController::class, 'store'])->name('kasir.store');
+    Route::get('/kasir/pesanan/{penjualan}/struk', [KasirController::class, 'struk'])->name('kasir.struk');
     Route::get('/kasir/pesanan/{penjualan}/bukti-bayar', [KasirController::class, 'paymentProof'])->name('kasir.proof');
 });
 

@@ -41,6 +41,30 @@ class UserSeeder extends Seeder
         );
         $karyawan->syncRoles([$karyawanRole]);
 
+        $demo_owner = User::updateOrCreate(
+            ['email' => 'demo_owner@tehsolo.test'],
+            [
+                'name' => 'Akun Demo Owner',
+                'username' => 'OwnerDemo',
+                'password' => Hash::make('password123'),
+                'role' => 'admin',
+                'is_active' => true,
+            ]
+        );
+        $demo_owner->syncRoles([$adminRole]);
+
+        $demo_karyawan = User::updateOrCreate(
+            ['email' => 'demo_kasir@tehsolo.test'],
+            [
+                'name' => 'Akun Kasir Demo',
+                'username' => 'KasirDemo',
+                'password' => Hash::make('password123'),
+                'role' => 'karyawan',
+                'is_active' => true,
+            ]
+        );
+        $demo_karyawan->syncRoles([$karyawanRole]);
+
         app(PermissionRegistrar::class)->forgetCachedPermissions();
     }
 }

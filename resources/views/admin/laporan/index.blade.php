@@ -97,7 +97,7 @@
                                 <th class="text-left px-6 py-3 font-semibold text-stone-600">#</th>
                                 <th class="text-left px-6 py-3 font-semibold text-stone-600">Produk</th>
                                 <th class="text-left px-6 py-3 font-semibold text-stone-600">Varian</th>
-                                <th class="text-right px-6 py-3 font-semibold text-stone-600">Qty Terjual</th>
+                                <th class="text-right px-6 py-3 font-semibold text-stone-600">Jumlah Terjual</th>
                                 <th class="text-right px-6 py-3 font-semibold text-stone-600">Pendapatan</th>
                             </tr>
                         </thead>

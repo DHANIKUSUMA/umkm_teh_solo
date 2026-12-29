@@ -13,7 +13,7 @@
       "dest": "/public/build/$1"
     },
     {
-      "src": "/(images|css|js|favicon\\.ico|robots\\.txt)",
+      "src": "/(images|css|js|favicon\\.ico|favicon\\.svg|robots\\.txt)",
       "dest": "/public/$1"
     },
     {

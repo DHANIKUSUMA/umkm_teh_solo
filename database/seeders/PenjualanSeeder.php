@@ -10,6 +10,9 @@ use Illuminate\Database\Seeder;
 
 class PenjualanSeeder extends Seeder
 {
+    /**
+     * Seed data dummy transaksi penjualan untuk kebutuhan pengujian.
+     */
     public function run(): void
     {
         $users = User::where('role', 'karyawan')->get();
@@ -17,35 +20,73 @@ class PenjualanSeeder extends Seeder
             $users = User::all();
         }
 
-        $varians = VarianProduk::all();
+        $varians = VarianProduk::where('is_active', true)->get();
         if ($varians->isEmpty() || $users->isEmpty()) {
             return;
         }
 
-        $metodeBayarList = ['tunai', 'qris', 'transfer'];
+        $skenarioTransaksi = [
+            // Transaksi hari ini (untuk Dashboard & default filter Penjualan Hari Ini)
+            ['days_ago' => 0, 'hour' => 9, 'minute' => 15, 'metode' => 'tunai', 'status' => 'selesai', 'catatan' => null],
+            ['days_ago' => 0, 'hour' => 10, 'minute' => 40, 'metode' => 'qris', 'status' => 'selesai', 'catatan' => 'Es batu sedikit'],
+            ['days_ago' => 0, 'hour' => 12, 'minute' => 10, 'metode' => 'tunai', 'status' => 'selesai', 'catatan' => null],
+            ['days_ago' => 0, 'hour' => 14, 'minute' => 25, 'metode' => 'qris', 'status' => 'selesai', 'catatan' => null],
+            ['days_ago' => 0, 'hour' => 16, 'minute' => 5, 'metode' => 'tunai', 'status' => 'batal', 'catatan' => 'Pelanggan membatalkan pesanan'],
 
-        for ($i = 1; $i <= 10; $i++) {
-            $kasir = $users->random();
-            $tanggal = now()->subDays(rand(0, 7))->subHours(rand(1, 10))->subMinutes(rand(1, 50));
-            $metode = $metodeBayarList[array_rand($metodeBayarList)];
-            $status = ($i === 10) ? 'batal' : 'selesai'; // contoh 1 transaksi batal
+            // Transaksi beberapa hari terakhir di bulan ini (untuk Laporan Penjualan Harian & Produk Terlaris)
+            ['days_ago' => 1, 'hour' => 10, 'minute' => 20, 'metode' => 'tunai', 'status' => 'selesai', 'catatan' => null],
+            ['days_ago' => 1, 'hour' => 13, 'minute' => 45, 'metode' => 'qris', 'status' => 'selesai', 'catatan' => null],
+            ['days_ago' => 2, 'hour' => 11, 'minute' => 15, 'metode' => 'tunai', 'status' => 'selesai', 'catatan' => 'Gula normal'],
+            ['days_ago' => 2, 'hour' => 15, 'minute' => 30, 'metode' => 'qris', 'status' => 'selesai', 'catatan' => null],
+            ['days_ago' => 3, 'hour' => 9, 'minute' => 50, 'metode' => 'tunai', 'status' => 'selesai', 'catatan' => null],
+            ['days_ago' => 3, 'hour' => 14, 'minute' => 10, 'metode' => 'tunai', 'status' => 'batal', 'catatan' => 'Salah input varian'],
+            ['days_ago' => 5, 'hour' => 11, 'minute' => 5, 'metode' => 'qris', 'status' => 'selesai', 'catatan' => null],
+            ['days_ago' => 5, 'hour' => 16, 'minute' => 20, 'metode' => 'tunai', 'status' => 'selesai', 'catatan' => null],
+            ['days_ago' => 7, 'hour' => 12, 'minute' => 35, 'metode' => 'qris', 'status' => 'selesai', 'catatan' => null],
+            ['days_ago' => 10, 'hour' => 13, 'minute' => 15, 'metode' => 'tunai', 'status' => 'selesai', 'catatan' => null],
+
+            // Transaksi bulan sebelumnya (untuk pengujian filter bulan di Laporan Penjualan)
+            ['months_ago' => 1, 'days_ago' => 2, 'hour' => 10, 'minute' => 30, 'metode' => 'tunai', 'status' => 'selesai', 'catatan' => null],
+            ['months_ago' => 1, 'days_ago' => 5, 'hour' => 13, 'minute' => 15, 'metode' => 'qris', 'status' => 'selesai', 'catatan' => null],
+            ['months_ago' => 1, 'days_ago' => 9, 'hour' => 15, 'minute' => 45, 'metode' => 'tunai', 'status' => 'selesai', 'catatan' => null],
+            ['months_ago' => 1, 'days_ago' => 12, 'hour' => 11, 'minute' => 20, 'metode' => 'qris', 'status' => 'batal', 'catatan' => 'Pembayaran QRIS gagal'],
+            ['months_ago' => 1, 'days_ago' => 15, 'hour' => 16, 'minute' => 10, 'metode' => 'tunai', 'status' => 'selesai', 'catatan' => null],
+        ];
+
+        $varianCount = $varians->count();
+
+        foreach ($skenarioTransaksi as $index => $item) {
+            $urutan = $index + 1;
+            $tanggal = now()
+                ->subMonths($item['months_ago'] ?? 0)
+                ->subDays($item['days_ago'])
+                ->setTime($item['hour'], $item['minute'], 0);
+
+            $noNota = 'NOTA-'.$tanggal->format('Ymd').'-D'.sprintf('%03d', $urutan);
+
+            // Hindari duplikasi jika seeder dijalankan ulang
+            if (Penjualan::where('no_nota', $noNota)->exists()) {
+                continue;
+            }
+
+            $kasir = $users[$index % $users->count()];
 
             $penjualan = Penjualan::create([
-                'no_nota' => 'NOTA-' . $tanggal->format('Ymd') . '-' . sprintf('%04d', $i),
+                'no_nota' => $noNota,
                 'user_id' => $kasir->id,
                 'tanggal' => $tanggal,
-                'total' => 0, // diupdate setelah detail dibuat
-                'metode_bayar' => $metode,
-                'status' => $status,
-                'catatan' => $status === 'batal' ? 'Pelanggan membatalkan pesanan' : null,
+                'total' => 0,
+                'metode_bayar' => $item['metode'],
+                'status' => $item['status'],
+                'catatan' => $item['catatan'],
             ]);
 
             $totalTransaksi = 0;
-            $itemsCount = rand(1, 3);
-            $randomVarians = $varians->random(min($itemsCount, $varians->count()));
+            $jumlahItem = ($index % 3) + 1;
 
-            foreach ($randomVarians as $varian) {
-                $qty = rand(1, 3);
+            for ($j = 0; $j < $jumlahItem; $j++) {
+                $varian = $varians[($index + $j) % $varianCount];
+                $qty = (($index + $j) % 3) + 1;
                 $subtotal = $qty * $varian->harga_jual;
                 $totalTransaksi += $subtotal;
 

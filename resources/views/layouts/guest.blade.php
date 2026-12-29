@@ -6,6 +6,7 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
         <title>{{ config('app.name', 'UMKM Teh Solo') }}</title>
+        <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
@@ -58,7 +59,7 @@
             <!-- Footer -->
             <div class="mt-8 text-center text-xs text-stone-500 space-y-1">
                 <p class="font-medium">© {{ date('Y') }} UMKM Teh Solo. All rights reserved.</p>
-                <p class="text-stone-400">Dikembangkan oleh Dhani dan Faisol Mahasiswa Prodi Sistem Informasi Universitas Trunogjoyo Madura</p>
+                <p class="text-stone-400">Dikembangkan oleh Dhani dan Faisol Mahasiswa Prodi Sistem Informasi Universitas Trunodjoyo Madura</p>
             </div>
         </div>
     </body>

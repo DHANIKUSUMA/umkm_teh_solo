@@ -15,7 +15,6 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             ProdukSeeder::class,
             PenjualanSeeder::class,
-            ForecastDemoSeeder::class,
         ]);
     }
 }
